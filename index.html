@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un ramo para ti</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e20;color:#fff0df;font-family:Georgia,serif;min-height:100svh;overflow-x:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.82fr);align-items:center;padding:clamp(24px,5vw,76px);pointer-events:none;text-align:left}.message-card{grid-column:2;justify-self:center;width:min(100%,600px);padding:clamp(24px,4vw,48px);background:#211a30d9;border:1px solid #ffc9c542;box-shadow:0 12px 55px #08051166;backdrop-filter:blur(14px);border-radius:28px;pointer-events:auto}header{z-index:1}.eyebrow{font:600 10px/1.4 system-ui;letter-spacing:.36em;color:#f5beae;text-transform:uppercase}h1{font-size:clamp(34px,6vw,76px);font-weight:400;letter-spacing:-.05em;line-height:1;margin:10px 0 5px;text-shadow:0 0 35px #f888a344}p{margin:0;color:#e6c6ca;font-style:italic;font-size:clamp(14px,2vw,20px)}.message{margin:clamp(18px,4vh,38px) 0 0;max-width:620px;color:#ffe8df;font-size:clamp(17px,2.1vw,22px);font-style:normal;line-height:1.7;text-shadow:0 2px 16px #080511aa}footer{margin-top:28px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-start;font:13px system-ui}button{border:1px solid #efb8b866;color:#ffe4d7;background:#4b3045;border-radius:30px;padding:9px 14px;font:500 13px system-ui;cursor:pointer}button:hover{background:#674059}button:focus-visible{outline:2px solid #ffce8e;outline-offset:3px}.hint{font:10px system-ui;color:#c5a4b3;letter-spacing:.05em;width:100%}@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:minmax(45svh,1fr) auto;min-height:100svh;padding:22px 16px 28px}.message-card{grid-column:1;grid-row:2;width:min(100%,560px);padding:24px;text-align:center}footer{justify-content:center;margin-top:20px}.message{margin-left:auto;margin-right:auto}}
+.message{margin-top:clamp(18px,4vh,30px);font-size:clamp(16px,1.45vw,19px);line-height:1.72}.message p{margin:0 0 14px;color:inherit;font-family:Georgia,serif;font-size:inherit;font-style:normal;line-height:inherit}.message .closing{margin:20px 0 0;padding-top:18px;border-top:1px solid #ffc9c544;color:#ffd4d8;font:italic clamp(19px,1.7vw,24px)/1.4 Georgia,serif;text-align:center}.song{margin-top:26px;padding:14px 16px;border:1px solid #ffc9c533;border-radius:18px;background:#100e2066;display:flex;align-items:center;gap:13px}.song-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:#6e3e58;color:#ffe5d7;font-size:18px}.song-info{min-width:0;flex:1;font:12px/1.45 system-ui;color:#d9bdc7}.song-info strong{display:block;color:#fff0df;font-size:13px;font-weight:500}.song-info span{display:block;color:#c5a4b3}footer{margin-top:18px}.hint{line-height:1.5}@media(max-width:760px){.message-card{text-align:center}.song{text-align:left}}
+.intro{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;background:radial-gradient(ellipse at 50% 45%,#482740 0,#21192f 45%,#0c1020 100%);transition:opacity .8s ease,visibility .8s ease}.intro.dismissed{opacity:0;visibility:hidden;pointer-events:none}.intro-label{margin:0;color:#f5beae;font:600 10px/1.5 system-ui;letter-spacing:.34em;text-transform:uppercase}.letter{position:relative;width:min(360px,78vw);height:236px;border:0;padding:0;background:none;cursor:pointer;perspective:900px;animation:float 3.5s ease-in-out infinite}.letter:focus-visible{outline:2px solid #ffce8e;outline-offset:12px;border-radius:14px}.envelope{position:absolute;inset:38px 0 0;border-radius:8px 8px 18px 18px;background:linear-gradient(145deg,#e8b7a9,#a96780);box-shadow:0 22px 50px #08051188;overflow:hidden}.envelope:before,.envelope:after{content:"";position:absolute;inset:0}.envelope:before{background:linear-gradient(35deg,transparent 49.5%,#f4d1bb 50%,transparent 50.5%),linear-gradient(-35deg,transparent 49.5%,#d99da2 50%,transparent 50.5%);z-index:2}.envelope:after{background:linear-gradient(145deg,#dfa6a0,#8b4d6b);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}.letter-paper{position:absolute;z-index:1;left:9%;right:9%;top:24px;height:174px;padding:24px 16px 12px;border-radius:6px;background:linear-gradient(#fff3df,#f1d3c5);color:#704659;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .8s cubic-bezier(.2,.75,.25,1);box-shadow:0 3px 12px #25122344}.letter-paper strong{font:italic 26px Georgia,serif}.letter-paper span{font:13px/1.5 system-ui}.letter-heart{color:#bd526e;font-size:24px!important}.letter-flap{position:absolute;z-index:4;left:0;right:0;top:38px;height:120px;background:linear-gradient(150deg,#f0c8b3,#b87588);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;filter:drop-shadow(0 5px 4px #29172955)}.seal{position:absolute;z-index:5;left:50%;top:130px;transform:translateX(-50%);width:42px;height:42px;border:1px solid #ffdbbc88;border-radius:50%;display:grid;place-items:center;background:#914b66;color:#ffe4d4;font:24px Georgia,serif;transition:opacity .35s ease}.letter.opening{animation:none}.letter.opening .letter-flap{transform:rotateX(180deg);z-index:0}.letter.opening .letter-paper{transform:translateY(-115px);transition-delay:.15s}.letter.opening .seal{opacity:0}.intro-instruction{margin:0;color:#e8c8ce;font:italic 16px Georgia,serif;letter-spacing:.04em}.is-opening main{animation:show-scene 1s .35s both ease-out}@keyframes float{50%{transform:translateY(-8px)}}@keyframes show-scene{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro"><p class="intro-label">✦ &nbsp; Para Vianca &nbsp; ✦</p><button class="letter" id="openCard" aria-label="Abrir la carta, ver el ramo y escuchar la canción"><span class="letter-paper"><strong>Para ti</strong><span>Hay algo bonito que quiero decirte…</span><span class="letter-heart">♥</span></span><span class="envelope"></span><span class="letter-flap"></span><span class="seal">♡</span></button><p class="intro-instruction">Presiona la carta para abrirla</p></div>
+<canvas id="scene" aria-label="Ramo de flores animado con destellos"></canvas>
+<main>
+<div class="message-card"><header><div class="eyebrow">✦ &nbsp; Un detalle especial &nbsp; ✦</div><h1>Un ramo para ti</h1><p>Que siempre florezca tu alegría.</p><div class="message"><p>Quería tener este pequeño detalle contigo porque eres alguien muy especial para mí. No sabes cuánto me gustaría compartir momentos bonitos contigo, verte sonreír, abrazarte y hacerte sentir lo importante que eres.</p><p>Me encantas y me haría muy feliz tener la oportunidad de construir algo bonito a tu lado, con cariño, sinceridad y muchas ganas de hacerte feliz. Me encantaría estar a tu lado y compartir contigo todo lo bonito que nos depare la vida.</p><p>Espero que estas flores te recuerden lo hermosa y especial que eres. 🌷❤️</p><p class="closing"><strong>Te amo, Vianca. ❤️</strong></p></div></header>
+<div class="song"><div class="song-icon">♫</div><div class="song-info"><strong>Darte un Beso</strong><span>Prince Royce · para ti</span></div></div>
+<footer>
+<button id="music" aria-pressed="false">♫ Reproducir canción</button>
+<button id="motion" aria-pressed="false">Pausar flores</button>
+<span class="hint">Pulsa reproducir para escuchar · toca el fondo para crear destellos</span>
+</footer>
+</div>
+</main>
+<audio id="audio" src="Prince Royce - Darte un Beso.mp3" loop preload="auto"></audio>
+<script>
+const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d');
+let W,H,dpr,paused=false,time=0,last=0,seed=931;
+function rand(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+const dust=Array.from({length:150},()=>({x:rand(),y:rand(),r:rand()*1.7+.35,v:rand()*.025+.008,a:rand()*6.28}));
+const blooms=[
+[-.27,-.16,.095,0],[-.16,-.29,.10,1],[.01,-.34,.105,2],[.18,-.27,.103,0],[.29,-.12,.09,1],
+[-.32,.00,.075,2],[.32,.035,.075,2],[-.19,-.035,.115,2],[.18,-.045,.115,1],
+[-.07,-.17,.12,0],[.07,-.15,.12,1],[.00,.035,.13,0]
+];
+const palettes=[
+['#ffe0d5','#f58f9f','#b73565','#6e244e'],
+['#fff1d3','#ffc47c','#e87b60','#a34158'],
+['#f2dafa','#c38fe5','#8348ae','#503176']
+];
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function glow(x,y,r,color){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function leaf(x,y,angle,len,width){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+ let g=ctx.createLinearGradient(0,-width,len,width);g.addColorStop(0,'#91b79c');g.addColorStop(.48,'#477e72');g.addColorStop(1,'#244d50');
+ ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(len*.43,-width,len,0);ctx.quadraticCurveTo(len*.45,width,0,0);ctx.fill();
+ ctx.strokeStyle='#b2cf9e77';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len*.91,0);ctx.stroke();ctx.restore()
+}
+function flower(x,y,r,p,phase){
+ let colors=palettes[p];glow(x,y,r*1.6,colors[2]+'38');
+ ctx.save();ctx.translate(x,y);ctx.rotate(phase*.07);
+ for(let layer=0;layer<3;layer++){
+  let count=[10,8,6][layer],size=r*[1,.75,.46][layer];
+  for(let j=0;j<count;j++){
+   ctx.save();ctx.rotate(j*Math.PI*2/count+layer*.43);
+   let g=ctx.createLinearGradient(0,0,0,-size);g.addColorStop(0,colors[3]);g.addColorStop(.38,colors[2]);g.addColorStop(.78,colors[1]);g.addColorStop(1,colors[0]);
+   ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-size*.56,-size*.32,-size*.56,-size*.96,-size*.13,-size);ctx.quadraticCurveTo(size*.08,-size*1.09,size*.23,-size*.96);ctx.bezierCurveTo(size*.58,-size*.8,size*.47,-size*.3,0,0);ctx.fill();
+   ctx.strokeStyle=colors[0]+'55';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(0,-size*.22);ctx.quadraticCurveTo(-size*.12,-size*.55,-size*.08,-size*.89);ctx.stroke();ctx.restore()
+  }
+ }
+ let g=ctx.createRadialGradient(-r*.05,-r*.07,0,0,0,r*.2);g.addColorStop(0,'#fff1a3');g.addColorStop(1,'#c47a42');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r*.19,0,Math.PI*2);ctx.fill();ctx.restore()
+}
+function wrap(s){
+ ctx.save();ctx.scale(s,s);
+ function paper(points,c1,c2){let g=ctx.createLinearGradient(-.3,-.05,.18,.48);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
+ paper([[-.37,-.06],[-.12,.06],[.03,.12],[.35,-.1],[.18,.22],[.055,.43],[-.045,.43],[-.22,.19]],'#e6b59d','#945773');
+ paper([[-.37,-.06],[-.08,.15],[.055,.43],[-.045,.43],[-.22,.19]],'#ffd4af','#b87478');
+ paper([[.35,-.1],[.18,.22],[.055,.43],[-.045,.43],[.035,.21]],'#f5c19f','#9d6074');
+ paper([[-.045,.41],[.055,.41],[.092,.51],[.01,.49],[-.085,.52]],'#f0b59c','#9b5d70');
+ ctx.strokeStyle='#f0be85';ctx.lineWidth=.012;ctx.beginPath();ctx.moveTo(-.055,.405);ctx.lineTo(.062,.405);ctx.stroke();
+ ctx.fillStyle='#e6a479';for(let sign of [-1,1]){ctx.save();ctx.translate(0,.409);ctx.scale(sign,1);ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(.04,-.065,.11,-.04,.07,.006);ctx.quadraticCurveTo(.04,.025,0,0);ctx.fill();ctx.beginPath();ctx.moveTo(.01,0);ctx.lineTo(.075,.085);ctx.lineTo(.048,.079);ctx.lineTo(.035,.10);ctx.closePath();ctx.fill();ctx.restore()}
+ ctx.restore()
+}
+let sparks=[];
+addEventListener('pointerdown',e=>{for(let i=0;i<24;i++){let a=rand()*6.28,v=30+rand()*100;sparks.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1})}});
+function draw(ms){
+ let dt=Math.min((ms-last)/1000||0,.04);last=ms;if(!paused)time+=dt;
+ ctx.clearRect(0,0,W,H);
+ let bg=ctx.createRadialGradient(W*.5,H*.45,0,W*.5,H*.5,Math.max(W,H)*.72);bg.addColorStop(0,'#43243f');bg.addColorStop(.42,'#241b35');bg.addColorStop(1,'#0c1020');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ glow(W*.5,H*.46,Math.min(W,H)*.43,'#e68a9130');
+ for(let d of dust){let y=((d.y-time*d.v)%1+1)%1*H,x=d.x*W+Math.sin(time*.6+d.a)*9;ctx.globalAlpha=.3+.25*Math.sin(time*1.7+d.a);ctx.fillStyle='#ffddaa';ctx.beginPath();ctx.arc(x,y,d.r,0,6.29);ctx.fill()}ctx.globalAlpha=1;
+ let mobile=W<=760,s=mobile?Math.min(W*.72,H*.36):Math.min(W*.92,H*.78),cx=mobile?W*.5:W*.28,cy=mobile?H*.23:H*.5;
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(time*.8)*.025);
+ blooms.forEach(([x,y],i)=>{
+   let ex=x*s,ey=y*s,tx=(i%3-1)*s*.018,ty=s*.35;
+   ctx.strokeStyle=i%2?'#588774':'#739b80';ctx.lineWidth=Math.max(2,s*.009);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(tx,ty);ctx.quadraticCurveTo(ex*.55,ey*.14,ex,ey);ctx.stroke();
+   for(let k=0;k<2;k++){let f=.32+k*.23,lx=tx+(ex-tx)*f,ly=ty+(ey-ty)*f;leaf(lx,ly,(i+k)%2?-.48:-2.65,s*(.065+k*.016),s*.031)}
+ });
+ wrap(s);
+ blooms.forEach(([x,y,r,p],i)=>flower(x*s,y*s,r*s,p,time+ i*.6));
+ ctx.restore();
+ sparks=sparks.filter(q=>q.life>0);for(let q of sparks){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=35*dt;q.life-=dt*1.4;ctx.globalAlpha=Math.max(0,q.life);ctx.fillStyle='#ffe1a2';ctx.beginPath();ctx.arc(q.x,q.y,Math.max(.3,q.life*3),0,6.29);ctx.fill()}ctx.globalAlpha=1;
+ requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw);
+const audio=document.querySelector('#audio'),music=document.querySelector('#music');
+const intro=document.querySelector('#intro'),openCard=document.querySelector('#openCard');
+openCard.onclick=()=>{openCard.classList.add('opening');document.body.classList.add('is-opening');audio.play().catch(()=>{});setTimeout(()=>{intro.classList.add('dismissed');document.body.classList.add('opened')},800);setTimeout(()=>intro.remove(),1700)};
+audio.addEventListener('play',()=>{music.textContent='Ⅱ Pausar canción';music.setAttribute('aria-pressed','true')});
+audio.addEventListener('pause',()=>{music.textContent='♫ Reproducir canción';music.setAttribute('aria-pressed','false')});
+music.onclick=()=>{if(audio.paused)audio.play().catch(()=>{music.textContent='No se pudo reproducir · vuelve a tocar'});else audio.pause()};
+document.querySelector('#motion').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'Mover flores':'Pausar flores';e.currentTarget.setAttribute('aria-pressed',String(paused))};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;document.querySelector('#motion').textContent='Mover flores';document.querySelector('#motion').setAttribute('aria-pressed','true')}
+</script>
+</body>
+</html>
